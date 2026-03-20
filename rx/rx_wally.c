@@ -5,7 +5,7 @@
   lo adapto al cartel de basquet que hizo un se駉r ya fallecido
   el cual recibe 4 bits por el puerto A de un 16F877 mas un quinto bit de VT,que sirve para leer el codigo numero(0))
 */
-#include <16F630.h>
+#include <12F1571.h>
 // Configuraci髇 del microcontrolador
 #FUSES PUT        // usar power-up timer
 #FUSES WDT      //  usar watchdog timer
@@ -14,15 +14,15 @@
 #FUSES NOPROTECT  // No proteger la memoria de programa
 #FUSES NOBROWNOUT // No detectar voltaje bajo de alimentaci髇
 #use delay(internal=4MHz)
-#byte T1CON=0x10
-#bit TMR1ON=0x10.0
+#byte T1CON=0x018
+#bit TMR1ON=T1CON.0
 // Definici贸n del pin de entrada RF en PA4 (Puerto A, Bit 4), con configuraci贸n activa en bajo.
-#define RF_IN PIN_A4
+#define RF_IN PIN_A3
 #define VT PIN_A5
 #define OUT_A PIN_A0
 #define OUT_B PIN_A1
 #define OUT_C PIN_A2
-#define OUT_D PIN_A3
+#define OUT_D PIN_A4
 #define PRELOAD_VALUE_TIMER 0xBDC //t1 4MHz/4 and div by 4 para 250ms
 // Constantes para la recepci贸n del c贸digo.
 // tiempos en microsegundos*10 porque se cuentan cada 10 us
@@ -33,7 +33,7 @@
 #define ONE_LOWER_COMPARISON_LIMIT 25 // centro de ev1527 44 centro de 32bit pronext 53
 #define ONE_UPPER_COMPARISON_LIMIT 63
 // Constante para mantener el LED encendido durante 200 ms (1920 ciclos a 9600 Hz).
-#define LED_ON_200ms 1920
+
 #define START_SUSTAIN_TIMER set_timer1(PRELOAD_VALUE_TIMER);T1CON=1
 // Variables para almacenar el c贸digo recibido.
 int32 code = 0; // Almacena el c贸digo EV1527 de 24 bits.
@@ -79,9 +79,9 @@ void timer1_isr()
 void main(void)
 {
    restart_wdt();
-   setup_wdt(WDT_2304MS);
-   set_tris_c(0b00010000);
-   set_tris_a(0b00000000);
+   setup_wdt(WDT_2S);
+
+   set_tris_a(0b00001000);
    setup_timer_1(T1_INTERNAL|T1_DIV_BY_4);
    TMR1ON=0;
    output_low(VT);
