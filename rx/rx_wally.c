@@ -79,7 +79,7 @@ void timer1_isr()
 void main(void)
 {
    restart_wdt();
-   setup_wdt(WDT_2S);
+   setup_wdt(WDT_32S);
 
    set_tris_a(0b00001000);
    setup_timer_1(T1_INTERNAL|T1_DIV_BY_4);

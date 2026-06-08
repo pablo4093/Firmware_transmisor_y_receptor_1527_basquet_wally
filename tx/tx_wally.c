@@ -11,8 +11,8 @@
 #byte T1CON=0x018
 #bit TMR1ON=T1CON.0
 // Salida al transmisor RF 
-#define RF_OUT PIN_A3
-#define LED PIN_A5
+#define LED PIN_A3
+#define RF_OUT PIN_A5
 #Define A (input(PIN_A0));
 #Define B (input(PIN_A1)*2);
 #Define C (input(PIN_A2)*4);
@@ -24,7 +24,7 @@
 #define DOUBLEPULSETIME 933      // Doble del pulso base deberia ser 880, pero el centro centro del cero de nuestro receptor es 1400, queda mejor con 933
 #define PREAMBLE_PULSETIME 10050 // Duración del preámbulo en microsegundos, es para pegarle en el centro de mi comparacion.
 int8 matriz_accionada=0;
-int32 code = 0x00CAAB70;
+int32 code = 0x00AAAB70;
 // Función para transmitir un bit por RF
 void transmit(int8 bit_to_send)
 {
